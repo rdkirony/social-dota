@@ -1,0 +1,224 @@
+<main
+  class="status-shell min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(239,68,68,0.35),transparent_30%),radial-gradient(circle_at_top_right,rgba(248,113,113,0.25),transparent_25%),linear-gradient(160deg,#fff5f5_0%,#ffffff_45%,#f8fafc_100%)] px-4 py-4 text-slate-950 transition-colors duration-300 dark:bg-[radial-gradient(circle_at_top_left,rgba(248,113,113,0.28),transparent_25%),radial-gradient(circle_at_bottom_right,rgba(239,68,68,0.22),transparent_30%),linear-gradient(160deg,#0f172a_0%,#111827_55%,#1e293b_100%)] dark:text-slate-50 sm:px-6 sm:py-6"
+>
+  <div class="mx-auto flex min-h-[calc(100vh-2rem)] max-w-6xl flex-col gap-6">
+    <header class="app-bar rounded-[1.75rem] border border-white/70 bg-white/85 px-4 py-4 shadow-2xl shadow-red-950/10 backdrop-blur transition-colors duration-300 dark:border-white/10 dark:bg-slate-900/72 dark:shadow-slate-950/35 sm:px-6">
+      <div class="flex items-center justify-between gap-4 md:hidden">
+        <div data-testid="app-brand" class="min-w-0">
+          <p class="inline-flex shrink-0 items-center rounded-full bg-red-600 px-3 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-white">
+            {{ 'app.name' | translate }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-testid="mobile-menu-toggle"
+          class="app-bar-button inline-flex min-w-[8.5rem] items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-700 shadow-[0_10px_30px_rgba(148,163,184,0.12)] transition hover:-translate-y-0.5 dark:border-red-400/45 dark:bg-slate-900/72 dark:text-red-100 md:hidden"
+          [attr.aria-label]="(isMobileMenuOpen() ? 'app.menu.closeMenu' : 'app.menu.openMenu') | translate"
+          [attr.aria-expanded]="isMobileMenuOpen() ? 'true' : 'false'"
+          (click)="toggleMobileMenu()"
+        >
+          {{ (isMobileMenuOpen() ? 'app.menu.closeMenu' : 'app.menu.openMenu') | translate }}
+        </button>
+      </div>
+
+      <div class="hidden md:block">
+        <div data-testid="desktop-top-row" class="flex items-center justify-between gap-6">
+          <div data-testid="app-brand" class="flex items-center">
+            <p class="inline-flex shrink-0 items-center rounded-full bg-red-600 px-3 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-white">
+              {{ 'app.name' | translate }}
+            </p>
+          </div>
+
+          <div class="flex items-center justify-end gap-3">
+            <button
+              type="button"
+              data-testid="toggle-theme-button"
+              class="app-bar-button inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold uppercase tracking-[0.16em] text-red-700 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)] transition hover:-translate-y-0.5 dark:border-red-400/45 dark:bg-slate-900/72 dark:text-red-100"
+              [attr.aria-label]="((themeService.isDarkTheme() ? 'app.header.toggleLightMode' : 'app.header.toggleDarkMode') | translate)"
+              (click)="toggleTheme()"
+            >
+              <span data-testid="theme-toggle-icon" class="theme-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="24" cy="24" r="18" class="theme-toggle-icon__ring" />
+                  <path
+                    class="theme-toggle-icon__moon"
+                    d="M30.5 12.5C26.4 14 23.5 17.9 23.5 22.5C23.5 28.4 28.3 33.2 34.2 33.2C35.7 33.2 37.1 32.9 38.4 32.3C35.9 36.7 31.1 39.7 25.6 39.7C17.8 39.7 11.5 33.4 11.5 25.6C11.5 19 16 13.5 22.1 11.9C24.9 11.2 27.8 11.4 30.5 12.5Z"
+                  />
+                  <path
+                    class="theme-toggle-icon__spark"
+                    d="M33.5 9.5L34.7 12.1L37.5 13.3L34.7 14.5L33.5 17.1L32.3 14.5L29.5 13.3L32.3 12.1L33.5 9.5Z"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <div
+              data-testid="language-menu"
+              class="language-menu relative"
+              (mouseenter)="openLanguageMenu()"
+              (mouseleave)="closeLanguageMenu()"
+              (focusin)="openLanguageMenu()"
+              (focusout)="closeLanguageMenu()"
+            >
+              <button
+                type="button"
+                data-testid="language-menu-trigger"
+                class="app-bar-button inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold uppercase tracking-[0.16em] text-slate-700 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)] transition hover:-translate-y-0.5 dark:border-red-400/45 dark:bg-slate-900/72 dark:text-red-100"
+                [attr.aria-label]="'app.header.changeLanguage' | translate"
+                [attr.aria-expanded]="isLanguageMenuOpen() ? 'true' : 'false'"
+              >
+                <span class="language-toggle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="16" class="language-toggle-icon__ring" />
+                    <path class="language-toggle-icon__line" d="M8 24H40" />
+                    <path class="language-toggle-icon__line" d="M24 8C19 12 16 17.6 16 24C16 30.4 19 36 24 40" />
+                    <path class="language-toggle-icon__line" d="M24 8C29 12 32 17.6 32 24C32 30.4 29 36 24 40" />
+                    <path class="language-toggle-icon__line" d="M12 16C15.5 19 20 20.5 24 20.5C28 20.5 32.5 19 36 16" />
+                    <path class="language-toggle-icon__line" d="M12 32C15.5 29 20 27.5 24 27.5C28 27.5 32.5 29 36 32" />
+                  </svg>
+                </span>
+              </button>
+
+              @if (isLanguageMenuOpen()) {
+                <div
+                  data-testid="language-menu-panel"
+                  class="absolute right-0 top-full z-20 min-w-[8.5rem] rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-2xl shadow-slate-950/10 backdrop-blur transition-colors duration-300 dark:border-red-400/45 dark:bg-slate-900/95 dark:shadow-slate-950/40"
+                >
+                  @for (option of languageOptions; track option.code) {
+                    <button
+                      type="button"
+                      class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold uppercase tracking-[0.16em] transition"
+                      [attr.data-testid]="'language-option-' + option.code"
+                      [ngClass]="
+                        languageService.currentLanguage() === option.code
+                          ? 'bg-red-50 text-red-700 dark:bg-red-900/40 dark:text-red-100'
+                          : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/80'
+                      "
+                      (mousedown)="keepLanguageMenuOpen($event)"
+                      (click)="setLanguage(option.code)"
+                    >
+                      <span>{{ option.label }}</span>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div data-testid="desktop-nav-row" class="mt-4">
+          <nav
+            data-testid="desktop-nav"
+            class="flex flex-wrap items-center gap-2"
+            [attr.aria-label]="'app.menu.ariaLabel' | translate"
+          >
+            @for (item of menuItems; track item.key) {
+              <button
+                type="button"
+                class="app-bar-button inline-flex min-w-[7.5rem] items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition"
+                [attr.data-testid]="'menu-' + item.key + '-link'"
+                [disabled]="!item.path"
+                [attr.aria-disabled]="!item.path ? 'true' : 'false'"
+                [ngClass]="
+                  item.path
+                    ? 'border-red-200 bg-red-50/90 text-red-700 dark:border-red-400/40 dark:bg-red-900/40 dark:text-red-100'
+                    : 'border-slate-200 bg-slate-50/80 text-slate-400 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-500'
+                "
+                (click)="item.path && navigateTo(item.path)"
+              >
+                {{ item.labelKey | translate }}
+              </button>
+            }
+          </nav>
+        </div>
+      </div>
+
+      @if (isMobileMenuOpen()) {
+        <div
+          data-testid="mobile-menu-panel"
+          class="mt-4 space-y-4 border-t border-slate-200 pt-4 text-inherit transition-colors duration-300 dark:border-white/10 md:hidden"
+        >
+          <nav
+            class="flex flex-col gap-2"
+            [attr.aria-label]="'app.menu.ariaLabel' | translate"
+          >
+            @for (item of menuItems; track item.key) {
+              <button
+                type="button"
+                class="app-bar-button inline-flex items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-semibold uppercase tracking-[0.18em] transition"
+                [attr.data-testid]="'mobile-menu-' + item.key + '-link'"
+                [disabled]="!item.path"
+                [attr.aria-disabled]="!item.path ? 'true' : 'false'"
+                [ngClass]="
+                  item.path
+                    ? 'border-red-200 bg-red-50/90 text-red-700 dark:border-red-400/40 dark:bg-red-900/40 dark:text-red-100'
+                    : 'border-slate-200 bg-slate-50/80 text-slate-400 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-500'
+                "
+                (click)="item.path && navigateTo(item.path)"
+              >
+                <span>{{ item.labelKey | translate }}</span>
+                @if (!item.path) {
+                  <span class="text-[0.65rem] tracking-[0.16em] text-inherit">{{ 'app.menu.comingSoon' | translate }}</span>
+                }
+              </button>
+            }
+          </nav>
+
+          <div class="space-y-3 rounded-[1.5rem] bg-red-50/80 p-4 transition-colors duration-300 dark:bg-red-900/20">
+            <div class="flex flex-col gap-2">
+              <button
+                type="button"
+                data-testid="mobile-theme-toggle"
+                class="app-bar-button inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-red-700 transition dark:border-red-400/45 dark:bg-slate-900/72 dark:text-red-100"
+                [attr.aria-label]="((themeService.isDarkTheme() ? 'app.header.toggleLightMode' : 'app.header.toggleDarkMode') | translate)"
+                (click)="toggleTheme()"
+              >
+                <span class="theme-toggle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="18" class="theme-toggle-icon__ring" />
+                    <path
+                      class="theme-toggle-icon__moon"
+                      d="M30.5 12.5C26.4 14 23.5 17.9 23.5 22.5C23.5 28.4 28.3 33.2 34.2 33.2C35.7 33.2 37.1 32.9 38.4 32.3C35.9 36.7 31.1 39.7 25.6 39.7C17.8 39.7 11.5 33.4 11.5 25.6C11.5 19 16 13.5 22.1 11.9C24.9 11.2 27.8 11.4 30.5 12.5Z"
+                    />
+                    <path
+                      class="theme-toggle-icon__spark"
+                      d="M33.5 9.5L34.7 12.1L37.5 13.3L34.7 14.5L33.5 17.1L32.3 14.5L29.5 13.3L32.3 12.1L33.5 9.5Z"
+                    />
+                  </svg>
+                </span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                @for (option of languageOptions; track option.code) {
+                  <button
+                    type="button"
+                    class="app-bar-button inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] transition"
+                    [attr.data-testid]="'mobile-language-option-' + option.code"
+                    [class.border-red-600]="languageService.currentLanguage() === option.code"
+                    [class.bg-red-600]="languageService.currentLanguage() === option.code"
+                    [class.text-white]="languageService.currentLanguage() === option.code"
+                    [class.dark:border-red-500]="languageService.currentLanguage() === option.code"
+                    [class.dark:bg-red-500]="languageService.currentLanguage() === option.code"
+                    [class.dark:text-slate-950]="languageService.currentLanguage() === option.code"
+                    [class.border-slate-200]="languageService.currentLanguage() !== option.code"
+                    [class.bg-white]="languageService.currentLanguage() !== option.code"
+                    [class.text-slate-700]="languageService.currentLanguage() !== option.code"
+                    [class.dark:border-red-400/45]="languageService.currentLanguage() !== option.code"
+                    [class.dark:bg-slate-900/72]="languageService.currentLanguage() !== option.code"
+                    [class.dark:text-red-100]="languageService.currentLanguage() !== option.code"
+                    (click)="setLanguage(option.code)"
+                  >
+                    {{ option.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </header>
+
+    <router-outlet />
+  </div>
+</main>

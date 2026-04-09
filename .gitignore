@@ -1,0 +1,3 @@
+/api/.m2/
+/api/target/
+.env

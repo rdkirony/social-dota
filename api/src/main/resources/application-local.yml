@@ -1,0 +1,21 @@
+spring:
+  sql:
+    init:
+      mode: always
+  datasource:
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER}
+    url: ${DB_URL}
+    hikari:
+      pool-name: DECISOR_BUILDER_POOL
+      connection-test-query: ${POOL_TEST_QUERY:SELECT 1}
+      connection-timeout: ${POOL_TIMEOUT:30000}
+      maximum-pool-size: ${POOL_MAX_SIZE:20}
+      max-lifetime: ${POOL_MAX_LIFETIME:1800000}
+      minimum-idle: ${POOL_MIN_IDLE:5}
+      validation-timeout: ${POOL_VALIDATION_TIMEOUT:3000}
+      idle-timeout: ${POOL_IDLE_TIMEOUT:60000}
+  jpa:
+    hibernate:
+      ddl-auto: none

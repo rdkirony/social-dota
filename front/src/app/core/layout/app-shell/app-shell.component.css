@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-bar-button {
+  min-height: 3rem;
+}
+
+.language-menu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0.75rem;
+}
+
+.language-toggle-icon {
+  display: inline-flex;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.language-toggle-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.language-toggle-icon__ring,
+.language-toggle-icon__line {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.theme-toggle-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.theme-toggle-icon__ring {
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.25;
+}
+
+.theme-toggle-icon__moon,
+.theme-toggle-icon__spark {
+  fill: currentColor;
+}
